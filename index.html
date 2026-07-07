@@ -208,6 +208,17 @@
     <p>Your AI Education Mentor</p>
   </div>
   <div class="grade-pill" id="gradePill">No grade set yet</div>
+  <button id="newChatBtn" style="
+margin-left:10px;
+padding:8px 14px;
+border:none;
+border-radius:8px;
+background:#E0922F;
+color:white;
+cursor:pointer;
+">
+New Chat
+</button>
 </header>
 
 <div id="chat"></div>
@@ -253,6 +264,20 @@ const gradePill = document.getElementById('gradePill');
 
 let history = [];
 let studentGrade = null;
+// Load previous chat
+const savedHistory = localStorage.getItem("sudarshan_history");
+
+if (savedHistory) {
+  history = JSON.parse(savedHistory);
+
+  history.forEach(msg => {
+    addMessage(
+      msg.role === "assistant" ? "bot" : "user",
+      msg.content,
+      msg.role === "assistant"
+    );
+  });
+}
 
 const starterChips = [
   "I'm in Grade 8",
@@ -407,6 +432,7 @@ async function sendMessage(){
   detectGrade(text);
   addMessage('user', text, false);
   history.push({ role: 'user', content: text });
+  localStorage.setItem("sudarshan_history", JSON.stringify(history));
   inputEl.value = '';
   inputEl.style.height = 'auto';
   sendBtn.disabled = true;
@@ -417,6 +443,7 @@ async function sendMessage(){
     removeTyping();
     addMessage('bot', reply, true);
     history.push({ role: 'assistant', content: reply });
+    localStorage.setItem("sudarshan_history", JSON.stringify(history));
   } catch(err){
     removeTyping();
     addMessage('bot', "I'm having trouble connecting right now. Please try again in a moment.", false);
@@ -441,6 +468,21 @@ inputEl.addEventListener('input', () => {
 
 // Opening greeting
 addMessage('bot', "Hello! I am **Sudarshan**, your AI Education Mentor. I'm here to help you learn smarter, understand concepts deeply, and achieve your academic goals.\n\nTo start, tell me your grade/class and what you'd like help with today — or just tap a suggestion below.", true);
+document.getElementById("newChatBtn").addEventListener("click", () => {
+
+  if (!confirm("Start a new chat?")) return;
+
+  history = [];
+  localStorage.removeItem("sudarshan_history");
+
+  chatEl.innerHTML = "";
+
+  addMessage(
+    'bot',
+    "Hello! I am **Sudarshan**, your AI Education Mentor. How can I help you today?",
+    true
+  );
+});
 </script>
 
 </body>
