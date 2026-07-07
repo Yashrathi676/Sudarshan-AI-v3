@@ -183,11 +183,39 @@
 
   ::-webkit-scrollbar{ width:8px; }
   ::-webkit-scrollbar-thumb{ background:var(--line); border-radius:8px; }
+  #sidebar{
+  position: fixed;
+  left: 0;
+  top: 0;
+  width: 250px;
+  height: 100vh;
+  background: #f8f8f8;
+  border-right: 1px solid #ddd;
+  padding: 20px;
+  overflow-y: auto;
+}
+
+#sidebar h3{
+  margin-top: 0;
+}
+
+#chatList{
+  margin-top: 15px;
+}
+
+body{
+  margin-left: 250px;
+}
 </style>
 </head>
 <body>
+  <div id="sidebar">
+    <h3>Chats</h3>
+    <div id="chatList"></div>
+  </div>
 
-<header>
+  
+  <header>
   <div class="mark">
     <svg viewBox="0 0 60 60" fill="none">
       <circle cx="30" cy="30" r="6" fill="#E0922F"/>
@@ -264,6 +292,8 @@ const gradePill = document.getElementById('gradePill');
 
 let history = [];
 let studentGrade = null;
+let allChats = JSON.parse(localStorage.getItem("allChats")) || [];
+let currentChatId = Date.now();
 // Load previous chat
 const savedHistory = localStorage.getItem("sudarshan_history");
 
@@ -360,8 +390,43 @@ function addMessage(role, text, isHtml){
 
   chatEl.appendChild(row);
   chatEl.scrollTop = chatEl.scrollHeight;
+  chatEl.appendChild(row);
+chatEl.scrollTop = chatEl.scrollHeight;
+
+saveCurrentChat();
+renderChatList();
   return bubble;
 }
+function renderChatList() {
+  const chatList = document.getElementById("chatList");
+  chatList.innerHTML = "";
+
+  allChats.forEach(chat => {
+    const item = document.createElement("div");
+    item.textContent = chat.title;
+    item.style.padding = "10px";
+    item.style.cursor = "pointer";
+    item.style.borderBottom = "1px solid #ddd";
+
+    item.onclick = () => {
+      currentChatId = chat.id;
+      history = [...chat.messages];
+
+      chatEl.innerHTML = "";
+
+      history.forEach(msg => {
+        addMessage(
+          msg.role === "assistant" ? "bot" : "user",
+          msg.content,
+          msg.role === "assistant"
+        );
+      });
+    };
+
+    chatList.appendChild(item);
+  });
+}
+
 
 function addTyping(){
   const row = document.createElement('div');
@@ -389,7 +454,22 @@ function detectGrade(text){
     gradePill.textContent = `Grade ${studentGrade}`;
   }
 }
+function saveCurrentChat() {
+  const index = allChats.findIndex(chat => chat.id === currentChatId);
 
+  if (index >= 0) {
+    allChats[index].messages = [...history];
+  } else {
+    allChats.push({
+      id: currentChatId,
+      title: history.length ? history[0].content.substring(0, 30) : "New Chat",
+      messages: [...history]
+    });
+  }
+
+  localStorage.setItem("allChats", JSON.stringify(allChats));
+  localStorage.setItem("sudarshan_history", JSON.stringify(history));
+}
 
 
 async function callGemini() {
@@ -483,6 +563,7 @@ document.getElementById("newChatBtn").addEventListener("click", () => {
     true
   );
 });
+//renderChatList();
 </script>
 
 </body>
