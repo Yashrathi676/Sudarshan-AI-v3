@@ -403,14 +403,31 @@ function renderChatList() {
 
   allChats.forEach(chat => {
     const item = document.createElement("div");
+    const deleteBtn = document.createElement("span");
+deleteBtn.textContent = "🗑️";
+deleteBtn.style.float = "right";
+deleteBtn.style.cursor = "pointer";
+deleteBtn.style.color = "red";
     item.textContent = chat.title;
     item.style.padding = "10px";
     item.style.cursor = "pointer";
     item.style.borderBottom = "1px solid #ddd";
 
     item.onclick = () => {
+      deleteBtn.onclick = (e) => {
+  e.stopPropagation();
+
+  if (!confirm("Delete this chat?")) return;
+
+  allChats = allChats.filter(c => c.id !== chat.id);
+
+  localStorage.setItem("allChats", JSON.stringify(allChats));
+
+  renderChatList();
+};
       currentChatId = chat.id;
       history = [...chat.messages];
+      localStorage.setItem("sudarshan_history", JSON.stringify(history));
 
       chatEl.innerHTML = "";
 
@@ -423,6 +440,7 @@ function renderChatList() {
       });
     };
 
+    item.appendChild(deleteBtn);
     chatList.appendChild(item);
   });
 }
@@ -462,7 +480,7 @@ function saveCurrentChat() {
   } else {
     allChats.push({
       id: currentChatId,
-      title: history.length ? history[0].content.substring(0, 30) : "New Chat",
+      title: history.find(m => m.role ==="user")?.content.substring(0, 30) || "New Chat",
       messages: [...history]
     });
   }
