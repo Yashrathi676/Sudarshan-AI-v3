@@ -530,6 +530,7 @@ async function sendMessage(){
   addMessage('user', text, false);
   history.push({ role: 'user', content: text });
   localStorage.setItem("sudarshan_history", JSON.stringify(history));
+  saveCurrentChat();
   inputEl.value = '';
   inputEl.style.height = 'auto';
   sendBtn.disabled = true;
@@ -541,6 +542,7 @@ async function sendMessage(){
     addMessage('bot', reply, true);
     history.push({ role: 'assistant', content: reply });
     localStorage.setItem("sudarshan_history", JSON.stringify(history));
+    saveCurrentChat();
   } catch(err){
     removeTyping();
     addMessage('bot', "I'm having trouble connecting right now. Please try again in a moment.", false);
