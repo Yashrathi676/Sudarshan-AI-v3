@@ -390,9 +390,7 @@ function addMessage(role, text, isHtml){
 
   chatEl.appendChild(row);
   chatEl.scrollTop = chatEl.scrollHeight;
-  chatEl.appendChild(row);
-chatEl.scrollTop = chatEl.scrollHeight;
-
+  
 saveCurrentChat();
 renderChatList();
   return bubble;
@@ -436,11 +434,14 @@ deleteBtn.style.color = "red";
       allChats = allChats.filter(c => c.id !== chat.id);
       localStorage.setItem("allChats", JSON.stringify(allChats));
       
-  chatlist.innerHTML = "";
-  renderChatList();
+ if (currentChatId === chat.id) {
+  currentChatId = null;
+  history = [];
+  localStorage.removeItem("sudarshan_history");
+  chatEl.innerHTML = "";
+ }
+ renderChatList();
 };
-item.appendChild(deleteBtn);
-    chatList.appendChild(item);
   });
 }
      
