@@ -414,20 +414,9 @@ deleteBtn.style.color = "red";
     item.style.borderBottom = "1px solid #ddd";
 
     item.onclick = () => {
-      deleteBtn.onclick = (e) => {
-  e.stopPropagation();
-
-  if (!confirm("Delete this chat?")) return;
-
-  allChats = allChats.filter(c => c.id !== chat.id);
-
-  localStorage.setItem("allChats", JSON.stringify(allChats));
-
-  renderChatList();
-};
       currentChatId = chat.id;
-      history = [...chat.messages];
-      localStorage.setItem("sudarshan_history", JSON.stringify(history));
+      history = [...chat.messages];      
+  localStorage.setItem("sudarshan_history", JSON.stringify(history));
 
       chatEl.innerHTML = "";
 
@@ -440,12 +429,21 @@ deleteBtn.style.color = "red";
       });
     };
 
-    item.appendChild(deleteBtn);
+    deleteBtn.onclick = (e) => {
+      e.stopPropagation();
+      if (!confirm("Are you sure you want to delete this chat?")) return;
+
+      allChats = allChats.filter(c => c.id !== chat.id);
+      localStorage.setItem("allChats", JSON.stringify(allChats));
+      
+  chatlist.innerHTML = "";
+  renderChatList();
+};
+item.appendChild(deleteBtn);
     chatList.appendChild(item);
   });
 }
-
-
+     
 function addTyping(){
   const row = document.createElement('div');
   row.className = 'row bot';
