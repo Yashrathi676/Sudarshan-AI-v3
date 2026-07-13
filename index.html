@@ -213,33 +213,9 @@ body{
   position: relative;
   overflow-x: hidden;
 }
-body::before{
-    content:"";
-    position:fixed;
-    inset:0;
 
-    background-image:url("/sudarshan-chakra.svg");
-    background-repeat:no-repeat;
-    background-position:center;
-    background-size:420px 420px;
 
-    opacity:.06;
 
-    animation:chakraRotate 45s linear infinite;
-
-    pointer-events:none;
-
-    z-index:0;
-    }
-
-@keyframes chakraRotate{
-    from{
-        transform:rotate(0deg);
-    }
-    to{
-        transform:rotate(360deg);
-    }
-}
 #chakra{
     position:fixed;
     inset:0;
@@ -257,9 +233,40 @@ header,
     position:relative;
     z-index:1;
 }
+#chakra-bg{
+    position:fixed;
+    top:50%;
+    left:50%;
+    width:550px;
+    height:550px;
+
+    background:url("/sudarshan-chakra.svg") center center no-repeat;
+    background-size:contain;
+
+    opacity:.06;
+
+    transform:translate(-50%,-50%);
+
+    animation:chakraRotate 40s linear infinite;
+
+    pointer-events:none;
+
+    z-index:-1;
+}
+
+@keyframes chakraRotate{
+    from{
+        transform:translate(-50%,-50%) rotate(0deg);
+    }
+
+    to{
+        transform:translate(-50%,-50%) rotate(360deg);
+    }
+}
 </style>
 </head>
 <body>
+  <div id="chakra-bg"></div>
   <div id="sidebar">
     <h3>Chats</h3>
     <div id="chatList"></div>
