@@ -7,13 +7,18 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style-backup.css" />
+<link rel="stylesheet" href="style.css" />
 </head>
 <body>
   <div id="chakra-bg"></div>
   <div id="sidebar">
-    <h3>Chats</h3>
-    <div id="chatList"></div>
+    <h2 class="logo">☸ Sudarshan AI</h2>
+
+    <button id="newChatBtn">
+        + New Chat
+    </button>
+    <h3>Recent Chats</h3>
+<div id="chatList"></div>
   </div>
 
   
@@ -38,17 +43,8 @@
     <p>Your AI Education Mentor</p>
   </div>
   <div class="grade-pill" id="gradePill">No grade set yet</div>
-  <button id="newChatBtn" style="
-margin-left:10px;
-padding:8px 14px;
-border:none;
-border-radius:8px;
-background:#E0922F;
-color:white;
-cursor:pointer;
-">
-New Chat
-</button>
+  <button id="newChatBtn">
++ New Chat</button>
 </header>
 
 <div id="chat"></div>
@@ -394,12 +390,13 @@ document.getElementById("newChatBtn").addEventListener("click", () => {
   localStorage.removeItem("sudarshan_history");
 
   chatEl.innerHTML = "";
-
+if (history.length === 0) {
   addMessage(
     'bot',
     "Hello! I am **Sudarshan**, your AI Education Mentor. How can I help you today?",
     true
   );
+}
   saveCurrentChat();
 });
 //renderChatList();
